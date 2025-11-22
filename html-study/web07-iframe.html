@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h1>父页面（http://localhost:3000）</h1>
+
+    <iframe id="childFrame" src="http://localhost:3001/child.html" width="400" height="200"></iframe>
+
+    <button onclick="sendToChild()">发送消息给 iframe</button>
+
+    <script>
+        function sendToChild() {
+            const iframe = document.getElementById("childFrame");
+            iframe.contentWindow.postMessage(
+                { from: "parent", msg: "你好，子页面！" },
+                "http://localhost:3001"  // 目标 origin 必须写
+            );
+        }
+
+        window.addEventListener("message", (event) => {
+            if (event.origin !== "http://localhost:3001") return;
+            console.log("父页面收到消息：", event.data);
+        });
+    </script>
+</body>
+
+</html>

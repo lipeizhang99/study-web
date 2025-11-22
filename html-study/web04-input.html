@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form id="myForm">
+        <input type="text" name="username" />
+        <input type="file" name="word" id="">
+        <button type="submit">提交</button>
+    </form>
+
+    <script>
+        document.querySelector("#myForm").addEventListener("submit", function (e) {
+            e.preventDefault(); // 阻止刷新
+            const username = e.target.username.value;
+            const file = e.target.word.value;
+            console.log(username);
+            console.log(file)
+        });
+    </script>
+
+
+</body>
+
+</html>

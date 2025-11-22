@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h2>子页面（http://localhost:3001）</h2>
+
+    <button onclick="sendToParent()">发送消息给父页面</button>
+
+    <script>
+        function sendToParent() {
+            window.parent.postMessage(
+                { from: "child", msg: "你好，父页面！" },
+                "http://localhost:3000"
+            );
+        }
+
+        window.addEventListener("message", (event) => {
+            if (event.origin !== "http://localhost:3000") return;
+            console.log("子页面收到消息：", event.data);
+        });
+    </script>
+</body>
+
+</html>

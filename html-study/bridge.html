@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>iframe1</div>
+    <script>
+        // 用于从父页面接收消息
+        window.addEventListener("message", (event) => {
+            if (event.origin !== "http://127.0.0.1:5500") return;
+
+            const data = event.data;
+
+            // 将消息写入 localStorage，用于跨 Tab 广播
+            localStorage.setItem("sync_msg", JSON.stringify({
+                data,
+                time: Date.now()
+            }));
+        });
+
+        // 监听 localStorage 事件（其他 Tab 写入时触发）
+        window.addEventListener("storage", (event) => {
+            if (event.key === "sync_msg") {
+                // 将消息发回给父页面
+                const msg = JSON.parse(event.newValue);
+
+                window.parent.postMessage(msg.data, "*");
+            }
+        });
+    </script>
+
+</body>
+
+</html>
